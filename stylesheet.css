@@ -1,0 +1,436 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Helvetica Neue', Arial, sans-serif;
+    background-color: #3b3e74;
+    color: #fdfdfd;
+    line-height: 1.6;
+}
+
+/* the navbar I took from template just letting you know */
+
+#navbar {
+  position: sticky;
+  top: 0;
+  overflow: hidden;
+  background-color: #4f63c6e6;
+  z-index: 1000;
+}
+
+#navbar a {
+  float: left;
+  display: flex;
+  color: #ffffff;
+  text-align: center;
+  padding: 14px;
+  text-decoration: none;
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+}
+
+.menu li {
+    margin-left: 30px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-size: 1.1rem;
+    transition: color 0.3s ease;
+}
+
+.menu a:hover {
+    color: #0080ff;
+}
+
+.hero-parallax {
+    position: relative;
+    height: 145vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    overflow: hidden;
+}
+
+.hero-parallax::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7));
+    z-index: 1.5;
+    pointer-events: none;
+}
+
+.hero-video {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+.hero-parallax h1,
+.hero-parallax p,
+.hero-parallax .jump-btn {
+    position: relative;
+    z-index: 2;
+}
+
+.hero-parallax h1 {
+    font-size: 4rem;
+    margin-bottom: 20px;
+    letter-spacing: 3px;
+    text-shadow: 2px 2px 5px black;
+}
+
+.jump-btn {
+    margin-top: 30px;
+    padding: 15px 30px;
+    border: 2px solid #0080ff;
+    color: #0080ff;
+    text-decoration: none;
+    font-size: 1.2rem;
+    border-radius: 30px;
+}
+
+.jump-btn:hover {
+    background-color: #0080ff;
+    color: #000;
+}
+
+.container {
+    width: 80%;
+    margin: 0 auto;
+    padding: 60px 0;
+}
+
+h2 {
+    font-family: Audiowide;
+    font-size: 2.5rem;
+    margin-bottom: 20px;
+    color: #b1cbff;
+}
+
+h1 {
+    font-family: Audiowide;
+}
+
+p {
+    font-size: 1.2rem;
+    margin-bottom: 20px;
+}
+
+.gallery {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 40px;
+}
+
+/* I used one of the web templates you provided to create the interactive animations for the gallery images below */
+
+.gallery-item img:hover {
+      --_i: 10%;
+  filter: grayscale(0);
+}
+
+.gallery-item img {
+    width: 700px;
+    --_g: 10%/45% 45% no-repeat conic-gradient(#000 0 0);
+  mask: 
+    left   var(--_i,) top    var(--_g),
+    bottom var(--_i,) left   var(--_g),
+    top    var(--_i,) right  var(--_g),
+    right  var(--_i,) bottom var(--_g);
+  filter: grayscale();
+  transition: .3s linear;
+  cursor: pointer;
+}
+
+
+.video-section {
+    margin-top: 50px;
+    text-align: center;
+}
+
+
+@media screen and (max-width: 768px) {
+    .menu {
+        flex-direction: column;
+        align-items: center;
+    }
+    .menu li {
+        margin: 10px 0;
+    }
+    .gallery-item {
+        flex: 1 1 100%;
+    }
+    .hero-parallax h1 {
+        font-size: 2.5rem;
+    }
+}
+
+body {
+    margin: 0;
+    background-color: #050510;
+    color: white;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+/* planet section*/
+
+.planet-hero-parallax {
+    background-image: linear-gradient(rgba(0,0,0,0.4), rgba(0,0,0,0.7)), url('https://cdn.mos.cms.futurecdn.net/v2/t:0,l:0,cw:2800,ch:1575,q:80,w:2560/v5n22xGyNNHLzSnSArbrVH.jpg');
+    height: 100vh;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.solar-system-container {
+    background-image: url('https://images.unsplash.com/photo-1667667515352-7311137ef72a?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1yZWxhdGVkfDEzfHx8ZW58MHx8fHx8');
+    background-attachment: fixed;
+    background-position: center;
+    background-size: cover;
+}
+
+.planet-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    height: 100vh;
+    padding: 0 10%;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.planet-image img {
+    width: 400px;
+    height: auto;
+
+}
+
+.planet-image img:hover {
+    transform: scale(1.1) rotate(5deg);
+}
+
+.planet-info {
+    max-width: 500px;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 40px;
+    border-radius: 20px;
+    border: 1px solid #0080ff;
+}
+
+.planet-info h2 {
+    font-family: 'Audiowide', cursive;
+    color: #0080ff;
+    font-size: 3rem;
+    margin-bottom: 15px;
+}
+
+.planet-info p {
+    font-size: 1.2rem;
+    color: white;
+}
+
+.sun-container img {
+    width: 1000px; 
+}
+
+
+#sun.planet-section {
+    justify-content: center; 
+    flex-direction: column; 
+    height: 120vh; 
+    text-align: center;
+}
+
+#sun .planet-info {
+    margin-top: 20px;
+    max-width: 1000px;
+}
+
+#saturn .planet-image img {
+    width: 700px; 
+    height: auto;
+}
+
+/*  the galaxies section below */
+
+.galaxy-full {
+    height: 100vh;
+    width: 100%;
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.spiral-bg {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://cff2.earth.com/uploads/2025/03/24162851/galaxy-spiral-J23453268-0449256_too-massive_1m.jpg');
+}
+
+.elliptical-bg {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://cdn.esahubble.org/archives/images/screen/opo1038b.jpg');
+}
+
+.irregular-bg {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://www.thoughtco.com/thmb/5JpuxzU2hVib_rBZbxqJKjI2fNs=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/1330px-M82_Chandra_HST_Spitzer-98ad247c47a24d0284aed82e246d442b.jpg');
+}
+
+.milky-way-bg {
+    background-image: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), url('https://cdn.mos.cms.futurecdn.net/ZREypanfg3GboyC8knCLPF.jpg');
+}
+
+.galaxy-overlay {
+    padding: 40px;
+    max-width: 800px;
+}
+
+.galaxy-overlay h2 {
+    font-family: Audiowide;
+    font-size: 5rem;
+    color: white;
+    margin-bottom: 20px;
+    text-transform: uppercase;
+}
+
+.galaxy-overlay p {
+    font-size: 1.5rem;
+    color: white;
+    line-height: 1.6;
+    background: rgba(0, 0, 0, 0.5); 
+    padding: 20px;
+}
+
+/* astronaut section */
+
+.astronaut-hero-parallax {
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://www.euractiv.com/content/uploads/sites/2/2021/04/Satellite-1-1024x576.jpg');
+    height: 100vh;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.astronaut-entry {
+    text-align: center;
+    margin-bottom: 100px;
+}
+
+.astronaut-entry img {
+    -webkit-filter: brightness(50%);
+    -webkit-transition: all 1s ease;
+    -moz-transition: all 1s ease;
+    -o-transition: all 1s ease;
+    -ms-transition: all 1s ease;
+    transition: all 1s ease;
+    width: 100%;
+    max-width: 800px;
+    height: auto;
+    border: 6px solid white;
+    animation: mymove 5s infinite;
+    margin-bottom: 20px;
+}
+
+@keyframes mymove {
+     50% {border-color: #0080ff;}
+}
+
+.astronaut-entry img:hover {
+    -webkit-filter: brightness(100%);
+}
+
+.astronaut-entry h3 {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.astronaut-entry p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.1rem;
+}
+
+/* tech section */
+
+.tech-hero-parallax {
+    background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.8)), url('https://media.wired.com/photos/65e861f009db657e6030c9bf/master/w_1600,c_limit/gettyimages-691964694.jpg');
+    height: 100vh;
+    background-attachment: fixed;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-size: cover;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.tech-entry {
+    text-align: center;
+    margin-bottom: 120px;
+}
+
+.tech-entry img {
+    opacity:0.5;
+    transition: 1s ease;
+    width: 100%;
+    max-width: 900px;
+    height: auto;
+    border: 6px solid white;
+    animation: mymove 5s infinite;
+    margin-bottom: 25px;
+}
+
+@keyframes mymove {
+     50% {border-color: #0080ff;}
+}
+
+.tech-entry img:hover {
+    opacity:1;
+}
+
+.tech-entry h3 {
+    font-size: 2.5rem;
+    color: #b1cbff;
+    margin-bottom: 15px;
+}
+
+.tech-entry p {
+    max-width: 800px;
+    margin: 0 auto;
+    font-size: 1.2rem;
+    line-height: 1.8;
+}
